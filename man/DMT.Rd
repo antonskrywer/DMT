@@ -14,7 +14,8 @@ DMT(
   trial_timeout = 90,
   language = "en",
   with_id = TRUE,
-  with_final_page = TRUE
+  with_final_page = TRUE,
+  item_bank = "adult"
 )
 }
 \arguments{
@@ -38,7 +39,9 @@ fixed order.}
 number of trials per stratum. Must contain exactly the names
 \code{easy_easy}, \code{easy_hard}, \code{normal_easy} and
 \code{normal_hard} and sum to \code{num_trials}. By default, trials are
-distributed evenly, with any remainder going to the easy strata.}
+distributed evenly, with any remainder going to the easy strata. With
+\code{item_bank = "kids"}, the four names stand for the four complexity
+quarters of \code{\link{kids_drum_matrix}} (easiest to hardest).}
 
 \item{trial_timeout}{Time limit per attempt in seconds (practice and main
 trials).}
@@ -52,6 +55,12 @@ start. Otherwise psychTestR assigns one automatically.}
 results as complete and showing a final page. Set it to \code{FALSE}
 when the DMT is part of a battery: the timeline then ends after the
 main trials, and the battery decides when the session is complete.}
+
+\item{item_bank}{Which item bank the main trials come from:
+\code{"adult"} (default; \code{\link{easy_stimuli_drum_matrix}} and
+\code{\link{drum_matrix}}) or \code{"kids"} (the 32 child-friendly
+patterns in \code{\link{kids_drum_matrix}}). The practice trials are the
+same for both.}
 }
 \value{
 A psychTestR timeline.

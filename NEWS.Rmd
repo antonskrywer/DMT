@@ -1,3 +1,11 @@
+# DMT 0.3.0
+
+- Add a children's item bank: `kids_drum_matrix` holds 32 simple, idiomatic patterns (K06-K37) from the first lessons of drum methods and beginner lesson pages, with fewer onsets and often only two of the three layers. Built by `data-raw/kids_stimuli.R`, which lists the sources; overview in `kids_patterns_overview.html`.
+
+- Add `item_bank` parameter to `DMT()` and `DMT_standalone()`: `"adult"` (default, unchanged) or `"kids"`. With `"kids"`, stratified sampling uses the four complexity quarters of `kids_drum_matrix` (8 patterns each) as the strata `easy_easy` to `normal_hard`; results get `source = "kids"` and `complexity_half = "Kids1"` to `"Kids4"`. The practice trials are the same for both item banks.
+
+- Add `analysis/item_pool_simulation.R`: bin-and-union simulation (Reckase, 2010) of how many easy items an IRT pool needs for children.
+
 # DMT 0.2.5
 
 - Fix playback freezing after a page without grid (e.g. feedback): the playhead loop of that page survived `Tone.Transport.cancel(0)` (start tick -1) and threw on every tick, so the playhead stopped after the first step and no further notes played. The loop is now cleared by id, scheduled at tick 0 and only created on pages with a grid.

@@ -25,6 +25,7 @@ DMT_standalone <- function(tempo = 100,
                            trial_timeout = 90,
                            language = "en",
                            with_id = TRUE,
+                           item_bank = "adult",
                            admin_password = "conifer",
                            researcher_email = "anton.schreiber@uni-hamburg.de") {
 
@@ -40,7 +41,8 @@ DMT_standalone <- function(tempo = 100,
       custom_stratified_sampling_allocation = custom_stratified_sampling_allocation,
       trial_timeout = trial_timeout,
       language = language,
-      with_id = with_id
+      with_id = with_id,
+      item_bank = item_bank
   ) %>%
     psychTestR::make_test(
       opt = psychTestR::test_options(
@@ -95,7 +97,14 @@ DMT_problems_info <- function(researcher_email, language) {
 #'   number of trials per stratum. Must contain exactly the names
 #'   \code{easy_easy}, \code{easy_hard}, \code{normal_easy} and
 #'   \code{normal_hard} and sum to \code{num_trials}. By default, trials are
-#'   distributed evenly, with any remainder going to the easy strata.
+#'   distributed evenly, with any remainder going to the easy strata. With
+#'   \code{item_bank = "kids"}, the four names stand for the four complexity
+#'   quarters of \code{\link{kids_drum_matrix}} (easiest to hardest).
+#' @param item_bank Which item bank the main trials come from:
+#'   \code{"adult"} (default; \code{\link{easy_stimuli_drum_matrix}} and
+#'   \code{\link{drum_matrix}}) or \code{"kids"} (the 32 child-friendly
+#'   patterns in \code{\link{kids_drum_matrix}}). The practice trials are the
+#'   same for both.
 #' @param trial_timeout Time limit per attempt in seconds (practice and main
 #'   trials).
 #' @param language Test language, one of \code{\link{DMT_languages}()}.
@@ -122,7 +131,10 @@ DMT <- function(num_trials = 5L,
                 trial_timeout = 90,
                 language = "en",
                 with_id = TRUE,
-                with_final_page = TRUE) {
+                with_final_page = TRUE,
+                item_bank = "adult") {
+
+  check_item_bank(item_bank)
 
   if(!is.null(custom_stratified_sampling_allocation) && sum(unlist(custom_stratified_sampling_allocation)) != num_trials) {
     stop("Number of trials specified in custom_stratified_sampling_allocation must add up to num_trials.")
@@ -134,12 +146,10 @@ DMT <- function(num_trials = 5L,
     stop(sprintf("num_examples (%i) exceeds the number of available demo stimuli (%i).", as.integer(num_examples), n_demo_stimuli))
   }
 
-  easy_stimuli_drum_matrix <- prepare_item_bank(DMT::easy_stimuli_drum_matrix, source = "easy")
-  drum_matrix <- prepare_item_bank(DMT::drum_matrix, source = "normal")
+  strata <- dmt_item_bank_strata(item_bank)
 
   # Used if stratified_sampling = FALSE
-  full_drum_matrix <- dplyr::bind_rows(easy_stimuli_drum_matrix, drum_matrix) %>%
-    dplyr::mutate(TrialNo = dplyr::row_number())
+  full_drum_matrix <- full_item_bank(item_bank)
 
   # The number of main trials can be smaller than num_trials if a stratum (or
   # the item bank) has too few stimuli. This only depends on the item bank,
@@ -149,7 +159,7 @@ DMT <- function(num_trials = 5L,
   if (stratified_sampling) {
 
     resolved_allocation <- resolve_stratum_allocation(
-      easy_stimuli_drum_matrix, drum_matrix, num_trials, custom_stratified_sampling_allocation
+      strata, num_trials, custom_stratified_sampling_allocation
     )
 
     main_trial_count <- resolved_n_sampled(resolved_allocation)
@@ -206,7 +216,7 @@ DMT <- function(num_trials = 5L,
       psychTestR::elt_save_results_to_disk(complete = FALSE),
 
       # Sample main trials
-      if(stratified_sampling) sample_trials(num_trials, custom_stratified_sampling_allocation),
+      if(stratified_sampling) sample_trials(num_trials, custom_stratified_sampling_allocation, item_bank),
 
       # Main Trials
       DMT_main_trials(main_trial_count, tempo, with_feedback, trial_timeout, stratified_sampling, full_drum_matrix),
@@ -279,12 +289,89 @@ prepare_item_bank <- function(dat, source) {
     )
 }
 
+dmt_item_banks <- c("adult", "kids")
+
+check_item_bank <- function(item_bank) {
+  if (!is.scalar.character(item_bank) || !item_bank %in% dmt_item_banks) {
+    stop(
+      "item_bank must be one of '", paste(dmt_item_banks, collapse = "', '"), "'."
+    )
+  }
+  invisible(item_bank)
+}
+
+# The four strata (named as in dmt_strata, easiest first) of an item bank.
+# Each stratum is the data of one bank plus the ComplexityHalves value that
+# selects its stimuli.
+#   adult: lower and upper complexity half of easy_stimuli_drum_matrix and
+#          of drum_matrix.
+#   kids:  the four complexity quarters Kids1-Kids4 of kids_drum_matrix.
+dmt_item_bank_strata <- function(item_bank) {
+
+  check_item_bank(item_bank)
+
+  if (item_bank == "kids") {
+
+    kids_drum_matrix <- prepare_item_bank(DMT::kids_drum_matrix, source = "kids")
+
+    return(stats::setNames(
+      lapply(paste0("Kids", 1:4), function(q) list(dat = kids_drum_matrix, half = q)),
+      dmt_strata
+    ))
+  }
+
+  easy_stimuli_drum_matrix <- prepare_item_bank(DMT::easy_stimuli_drum_matrix, source = "easy")
+  drum_matrix <- prepare_item_bank(DMT::drum_matrix, source = "normal")
+
+  # labels for each dataset
+  get_halves <- function(dat) {
+    dat %>%
+      dplyr::group_by(ComplexityHalves) %>%
+      dplyr::summarise(
+        mean_complexity = mean(Complexity),
+        .groups = "drop"
+      ) %>%
+      dplyr::arrange(mean_complexity) %>%
+      dplyr::pull(ComplexityHalves)
+  }
+
+  easy_levels   <- get_halves(easy_stimuli_drum_matrix)
+  normal_levels <- get_halves(drum_matrix)
+
+  list(
+    easy_easy   = list(dat = easy_stimuli_drum_matrix, half = easy_levels[1]),
+    easy_hard   = list(dat = easy_stimuli_drum_matrix, half = easy_levels[2]),
+    normal_easy = list(dat = drum_matrix,              half = normal_levels[1]),
+    normal_hard = list(dat = drum_matrix,              half = normal_levels[2])
+  )
+}
+
+# The whole item bank in fixed order, used if stratified_sampling = FALSE.
+full_item_bank <- function(item_bank) {
+
+  check_item_bank(item_bank)
+
+  if (item_bank == "kids") {
+    # One TrialNo per pattern, easiest first
+    return(
+      prepare_item_bank(DMT::kids_drum_matrix, source = "kids") %>%
+        dplyr::arrange(Complexity, Stimulus) %>%
+        dplyr::mutate(TrialNo = match(Stimulus, unique(Stimulus)))
+    )
+  }
+
+  dplyr::bind_rows(
+    prepare_item_bank(DMT::easy_stimuli_drum_matrix, source = "easy"),
+    prepare_item_bank(DMT::drum_matrix, source = "normal")
+  ) %>%
+    dplyr::mutate(TrialNo = dplyr::row_number())
+}
+
 # Returns the four strata, the number of trials requested per stratum and the
 # number of distinct stimuli available per stratum. Used both when building
 # the timeline (DMT()) and when sampling at runtime (sample_trials()), so that
 # both always agree on the number of trials.
-resolve_stratum_allocation <- function(easy_stimuli_drum_matrix,
-                                       drum_matrix,
+resolve_stratum_allocation <- function(strata,
                                        num_trials,
                                        custom_stratified_sampling_allocation) {
 
@@ -303,28 +390,6 @@ resolve_stratum_allocation <- function(easy_stimuli_drum_matrix,
       )
     }
   }
-
-  # labels for each dataset
-  get_halves <- function(dat) {
-    dat %>%
-      dplyr::group_by(ComplexityHalves) %>%
-      dplyr::summarise(
-        mean_complexity = mean(Complexity),
-        .groups = "drop"
-      ) %>%
-      dplyr::arrange(mean_complexity) %>%
-      dplyr::pull(ComplexityHalves)
-  }
-
-  easy_levels   <- get_halves(easy_stimuli_drum_matrix)
-  normal_levels <- get_halves(drum_matrix)
-
-  strata <- list(
-    easy_easy   = list(dat = easy_stimuli_drum_matrix, half = easy_levels[1]),
-    easy_hard   = list(dat = easy_stimuli_drum_matrix, half = easy_levels[2]),
-    normal_easy = list(dat = drum_matrix,              half = normal_levels[1]),
-    normal_hard = list(dat = drum_matrix,              half = normal_levels[2])
-  )
 
   if (!is.null(custom_stratified_sampling_allocation)) {
     allocation <- custom_stratified_sampling_allocation
@@ -434,15 +499,11 @@ sample_stimuli_min_distance <- function(stimulus_ids, onset_matrix, n, min_dista
   sample(stimulus_ids, n)
 }
 
-sample_trials <- function(num_trials, custom_stratified_sampling_allocation) {
+sample_trials <- function(num_trials, custom_stratified_sampling_allocation, item_bank = "adult") {
   psychTestR::code_block(function(state, ...) {
 
-    # Label
-    easy_stimuli_drum_matrix <- prepare_item_bank(DMT::easy_stimuli_drum_matrix, source = "easy")
-    drum_matrix <- prepare_item_bank(DMT::drum_matrix, source = "normal")
-
     resolved <- resolve_stratum_allocation(
-      easy_stimuli_drum_matrix, drum_matrix, num_trials, custom_stratified_sampling_allocation
+      dmt_item_bank_strata(item_bank), num_trials, custom_stratified_sampling_allocation
     )
 
     sample_stratum <- function(stratum_name) {

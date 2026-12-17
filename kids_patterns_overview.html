@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DMT Kinder-Patterns</title>
-<meta name="claude:search" content="Übersicht über 24 vereinfachte Schlagzeug-Patterns für einen Drum-Machine-Test mit Kindern. Jedes Pattern ist als 16-Schritt-Sequencer-Raster mit Hi-Hat, Snare und Bassdrum gezeichnet, nach Schwierigkeitsstufen gruppiert, mit Onset-Zahl, Complexity-Wert und Quelle aus Schlagzeugschulen. Dazu ein Vergleich mit dem bestehenden Item-Pool und eine Quellenliste.">
+<meta name="claude:search" content="Übersicht über 37 vereinfachte Schlagzeug-Patterns (32 Test-Items, 5 Übungs-Items) für einen Drum-Machine-Test mit Kindern. Jedes Pattern ist als 16-Schritt-Sequencer-Raster mit Hi-Hat, Snare und Bassdrum gezeichnet, nach Schwierigkeitsstufen gruppiert, mit Onset-Zahl, Complexity-Wert und Quelle aus Schlagzeugschulen. Dazu ein Vergleich mit dem bestehenden Item-Pool und eine Quellenliste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -72,14 +72,14 @@ ol,ul{padding-left:1.2em;max-width:72ch}li{margin-bottom:6px}
 
 <header class="band"><div class="wrap top">
   <div>
-    <p class="mute" style="margin-bottom:6px">Drum Machine Test · freigegeben am 17.12.2026</p>
-    <h1>24 kindgerechte Patterns: halb so viele Onsets, oft nur zwei Layer</h1>
-    <p class="lead">Alle Patterns stammen aus den ersten Lektionen von Schlagzeugschulen und Lehrseiten (Bum-Tschak, Backbeat, Four on the Floor, Halftime, Pop- und Rock-Beat) und werden in fünf Stufen schrittweise vollständiger.</p>
+    <p class="mute" style="margin-bottom:6px">Drum Machine Test · freigegeben am 17.12.2026 · im Paket ab Version 0.3.0 (kids_drum_matrix)</p>
+    <h1>32 kindgerechte Test-Items und 5 Übungs-Items</h1>
+    <p class="lead">Alle Patterns stammen aus den ersten Lektionen von Schlagzeugschulen und Lehrseiten (Bum-Tschak, Backbeat, Four on the Floor, Halftime, Pop, Rock, Disco, One Drop) und werden in fünf Stufen schrittweise vollständiger. Die 13 neuen Items K25–K37 enthalten alle eine Hi-Hat, weil dieser Layer bisher am knappsten besetzt war.</p>
     <div class="figs">
-      <div><b>2–12</b><span>Onsets pro Pattern (Median 6)</span></div>
+      <div><b>2–14</b><span>Onsets pro Pattern (Median 8)</span></div>
       <div><b>10 / 14,5</b><span>Median Onsets bisher: Easy / Haupt-Pool</span></div>
-      <div><b>15 von 24</b><span>nicht mit allen drei Layern</span></div>
-      <div><b>10</b><span>identisch mit bestehenden Items</span></div>
+      <div><b>26 · 24 · 29</b><span>Test-Items mit Hi-Hat · Snare · Bassdrum</span></div>
+      <div><b>13 von 37</b><span>identisch mit bestehenden Items</span></div>
     </div>
   </div>
   <div class="hero">
@@ -96,7 +96,7 @@ ol,ul{padding-left:1.2em;max-width:72ch}li{margin-bottom:6px}
 
 <section class="band stage" id="complexity"><div class="wrap">
   <h2>Die neuen Patterns liegen unter fast allen Items des Haupt-Pools</h2>
-  <p>Complexity nach dem im Paket verwendeten Senn-Modell (<code>predict_complexity()</code>, unverändert). Jeder Strich ist ein Pattern. Die neuen Items decken 1,97–2,60 ab; der Haupt-Pool beginnt bei 2,29 und hat seinen Median bei 2,97.</p>
+  <p>Complexity nach dem im Paket verwendeten Senn-Modell (<code>predict_complexity()</code>, unverändert). Jeder Strich ist ein Pattern. Die Kinder-Items decken 1,97–2,75 ab; der Haupt-Pool beginnt bei 2,29 und hat seinen Median bei 2,97.</p>
   <div class="strip" id="strip"></div>
   <p class="note">Hinweis: Das Modell bewertet Snare auf Zählzeit 3 (Halftime) als ungewohnter als den Backbeat, deshalb liegt K17 trotz nur 6 Onsets über Gustav (K16, 8 Onsets).</p>
 </div></section>
@@ -111,6 +111,7 @@ ol,ul{padding-left:1.2em;max-width:72ch}li{margin-bottom:6px}
       <li><b>Disco</b> (K19) bleibt.</li>
       <li><b>Überschneidungen</b> mit dem bestehenden Pool bleiben.</li>
       <li><b>Tempo und Wiederholungen</b> bleiben wie im bestehenden Test.</li>
+      <li><b>Test-Pool auf 32 Items ausbauen</b> (Grundlage: Pool-Simulation nach Reckase 2010). K25–K37 freigegeben und mit K06–K24 als <code>kids_drum_matrix</code> eingebaut (DMT 0.3.0, <code>DMT(item_bank = "kids")</code>); Strata = vier Complexity-Viertel zu je 8 Items; Übung unverändert.</li>
     </ol>
   </div>
   <div>
@@ -137,7 +138,6 @@ ol,ul{padding-left:1.2em;max-width:72ch}li{margin-bottom:6px}
     <li>Bonedo, „10 Basis-Drum-Grooves 1: Rock“ – bonedo.de/artikel/10-basis-drum-grooves-1-rock/ – HTTP 404.</li>
     <li>Yamaha Hub, „Practice exercises for the beginning drummer“ – HTTP 404.</li>
     <li>Thomann-Leseprobe 386457 (PDF) und Hudson Music „Find Your Beat“-Sample (PDF) – abgerufen, Notation nur als Bild, nicht auslesbar.</li>
-    <li>JamZone (Music Will), „Drum Grooves“-Reihe – nur Lektionsübersicht ohne Notation (bestätigt Halftime, Train Beat, One Drop als Einsteiger-Themen).</li>
   </ul>
 </div></section>
 
@@ -152,6 +152,7 @@ const SRC={
  OD:['Brown, N. (o. J.). Four-on-the-Floor Drum Beats. OnlineDrummer.com.','https://onlinedrummer.com/blogs/drum-lessons/four-on-the-floor-drum-beats','Gelesen','Bassdrum auf allen vier Zählzeiten'],
  LP:['Leseprobe einer deutschsprachigen Schlagzeugschule (lehmanns.ch, Medien-ID 535137); Buchtitel nicht verifiziert.','https://www.lehmanns.ch/media/535137/1','Auszug','Übungsfolge „Achtelnoten: Hi-Hat und Bass Drum“ / „Hi-Hat und Snare“'],
  EIS:['Eisenhauer, G. Bum Bum Tschack 1 (Schlagzeugschule), Produktseite Hugendubel.','https://www.hugendubel.de/de/buch/gerwin_eisenhauer-bum_bum_tschack_1-7479395-produkt-details.html','Auszug','Kapitelfolge: Achtel-Hi-Hat, Viertel-Hi-Hat, 16tel, Fills'],
+ JZ:['Music Will. Drum Grooves (JamZone), Lektionsübersicht.','https://jamzone.musicwill.org/lessons/the-train-beat/','Gelesen (nur Übersicht, keine Notation)','Reggae One Drop als Einsteiger-Groove'],
  MB:['Mel Bay. First Lessons Drumset (Book + Online Audio/Video), Produktseite.','https://www.melbay.com/Products/99882M/first-lessons-drumset.aspx','Auszug','Bassdrum wird vor der Hi-Hat eingeführt'],
  OS:['Outschool. Let’s Learn to Drum: Rock’n’Rollin’ for Ages 4–6, Kursbeschreibung.','https://outschool.com/classes/lets-learn-to-drum-rocknrollin-for-ages-4-6-A4RCVBHx','Auszug','Kinderkurs: Bassdrum zuerst, Snare, Hi-Hat zuletzt'],
  LKR:['Little Kids Rock / Dept. for Education South Australia. Body Drumset.','https://education.sa.gov.au/our-learning-sa/learning-home-activities/arts/body-drumset-little-kids-rock','Auszug','Kindgerechte Zuordnung Hi-Hat / Snare / Bassdrum zu Körperteilen']
@@ -180,13 +181,26 @@ const P=[
  ['D','K21','Bassdrum 1 · 3 · 3+, Viertel-Hi-Hat',Q,BB,[1,9,11],2.45,'Easy_16',['WB'],'Vereinfacht: Hi-Hat in Vierteln.'],
  ['E','K22','Basic Rock Beat',E,BB,[1,9],2.54,'Easy_25, Haupt-Pool 7',['G4M','DN','WB'],'„Der populärste Beat der Welt“ (Drum Ninja); auch „Back in Black“-Refrain.'],
  ['E','K23','Halftime-Groove',E,[9],[1],2.60,'',['G4M'],''],
- ['E','K24','Pop-Beat',E,BB,[1,11],2.56,'Easy_31',['G4M'],'']
+ ['E','K24','Pop-Beat',E,BB,[1,11],2.56,'Easy_31',['G4M'],''],
+ ['C','K25','Disco-Füße',Q,[],Q,2.48,'',['DN','WB'],'Neu. Hi-Hat und Bassdrum gemeinsam auf allen Zählzeiten („beide Beine heben und senken sich gleichzeitig“, Drum Ninja); Wikibooks Pattern 2 ohne Snare.'],
+ ['C','K26','Disco ohne Snare',OFF,[],Q,2.48,'',['G4M'],'Neu. Gear4music-Disco ohne Snare; Hi-Hat nur auf „und“ (Lesart leicht unsicher, wie K19).'],
+ ['C','K27','Hi-Hat-Viertel + Pop-Bassdrum',Q,[],[1,11],2.28,'',['G4M'],'Neu. Pop-Beat ohne Snare, Hi-Hat vereinfacht auf Viertel.'],
+ ['C','K28','Hi-Hat-Achtel + Four on the Floor',E,[],Q,2.69,'',['G4M','OD'],'Neu. Four-on-the-Floor-Groove ohne Snare.'],
+ ['C','K29','Hi-Hat-Achtel + Halftime-Snare',E,[9],[],2.60,'',['G4M'],'Neu. Halftime-Groove ohne Bassdrum.'],
+ ['C','K30','Stampf, stampf, Hi-Hat',BB,[],[1,3,9,11],2.30,'',['G4M','DN'],'Neu. We-Will-Rock-You-Figur wie bei Gear4music notiert: Bassdrum auf 1, 1+, 3, 3+, Hi-Hat auf 2 und 4.'],
+ ['D','K31','One Drop, vereinfacht',Q,[9],[9],2.50,'',['DN','JZ'],'Neu. Reggae One Drop: Bassdrum und Snare (Cross-Stick) gemeinsam. Die Quellen nennen keine Zählzeit; Beat 3 entspricht der üblichen Notation. Hi-Hat vereinfacht auf Viertel.'],
+ ['C','K32','Hi-Hat-Achtel + Bassdrum 1 · 3 · 3+',E,[],[1,9,11],2.59,'',['WB'],'Neu. Wikibooks Pattern 3 ohne Snare.'],
+ ['D','K33','Ballade, Viertel-Hi-Hat',Q,BB,[1,7,11],2.49,'Easy_18',['G4M'],'Neu. „Thinking Out Loud“-Groove (Gear4music), Hi-Hat vereinfacht auf Viertel.'],
+ ['D','K34','Rock Pop, Viertel-Hi-Hat',Q,BB,[1,7,9],2.46,'',['BON'],'Neu. Bonedo-Groove Nr. 2 („Bassdrum auf 1, 2+ / 3“), Hi-Hat vereinfacht auf Viertel.'],
+ ['E','K35','Rock Pop',E,BB,[1,7,9],2.67,'',['BON'],'Neu. Bonedo-Groove Nr. 2, wörtlich.'],
+ ['E','K36','Ballade',E,BB,[1,7,11],2.69,'Easy_29',['G4M'],'Neu. „Thinking Out Loud“, erster Takt wie bei Gear4music.'],
+ ['E','K37','Four on the Floor mit Achtel-Hi-Hat',E,BB,Q,2.75,'Haupt-Pool 1',['G4M','OD'],'Neu. Gear4music-Groove 2, auch „December 1963“ (Takt 1).']
 ];
 const ST={A:['stufe-a','Stufe A · ein Layer (nur Übung)','Eine Zeile, 2–8 Onsets. Entschieden: nur als Trainings-Items, nicht im Test-Pool.'],
  B:['stufe-b','Stufe B · Bassdrum + Snare','Ohne Hi-Hat, 2–6 Onsets. Die „Bum-Tschak“-Figuren, die Kinderkurse vor der Hi-Hat üben.'],
- C:['stufe-c','Stufe C · Hi-Hat + eine Trommel','Zwei Layer, 6–10 Onsets. Die Teilübungen „Hi-Hat + Bassdrum“ und „Hi-Hat + Snare“.'],
+ C:['stufe-c','Stufe C · Hi-Hat + eine Trommel','Zwei Layer, 6–12 Onsets. Die Teilübungen „Hi-Hat + Bassdrum“ und „Hi-Hat + Snare“.'],
  D:['stufe-d','Stufe D · drei Layer, Hi-Hat in Vierteln','6–10 Onsets. Die vollständigen Grooves, mit der Hi-Hat zunächst nur auf den Zählzeiten.'],
- E:['stufe-e','Stufe E · drei Layer, Hi-Hat in Achteln','10–12 Onsets. Der klassische Rock- und Pop-Beat, die obere Grenze des Kinder-Sets.']};
+ E:['stufe-e','Stufe E · drei Layer, Hi-Hat in Achteln','10–14 Onsets. Rock-, Pop-, Disco- und Balladen-Beats, die obere Grenze des Kinder-Sets.']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const grid=(h,s,k)=>{const row=(lab,on,c)=>`<span class="lab">${lab}</span>`+Array.from({length:16},(_,i)=>`<i class="${on.includes(i+1)?c:(i%4===0?'b':'')}"></i>`).join('');
  return `<div class="grid">${row('Hi-Hat',h,'H')}${row('Snare',s,'S')}${row('Bassdrum',k,'K')}<span></span>${[1,2,3,4].map(n=>`<span class="cnt" style="grid-column:span 4;text-align:left">${n}</span>`).join('')}</div>`};
@@ -196,8 +210,8 @@ const card=p=>{const [st,id,name,h,s,k,cx,ov,src,note]=p;const n=h.length+s.leng
  ${note?`<div class="note">${esc(note)}</div>`:''}<div class="src">Quelle: ${src.map(c=>`<a href="#q-${c}">${c}</a>`).join(', ')}</div></article>`};
 document.getElementById('hero').innerHTML=grid(Q,BB,[1,9]);
 document.getElementById('stages').innerHTML=Object.keys(ST).map(k=>`<section class="band stage" id="${ST[k][0]}"><div class="wrap"><div class="stagehead"><h2>${ST[k][1]}</h2><span class="mute">${ST[k][2]}</span></div><div class="cards">${P.filter(p=>p[0]===k).map(card).join('')}</div></div></section>`).join('');
-const POOL={'Neu (24)':P.map(p=>p[6]),'Demo/Übung':[2.01,2.08,1.97,2.38,2.33],'Easy (36)':[2.22,2.88,2.42,2.45,2.27,2.32,3.23,3.28,3.35,3.46,2.49,2.45,2.52,2.49,2.64,2.38,2.69,2.86,2.64,2.47,2.54,2.7,2.65,2.8,2.69,2.94,2.56,2.32,2.45,2.51,2.63,2.49,2.49,2.39,2.67,2.72],'Haupt-Pool (36)':[2.75,2.65,2.7,2.72,2.85,2.83,2.54,2.29,2.62,3.02,3.44,2.83,2.81,2.79,2.85,3.07,3.51,3.3,3.57,3.04,3.76,2.98,3.44,2.57,3.41,3.82,2.77,3.29,3.81,3.72,3.49,2.95,2.79,3.73,3.31,3.72]};
-const COL={'Neu (24)':'var(--ok)','Demo/Übung':'var(--mute)','Easy (36)':'var(--hh)','Haupt-Pool (36)':'var(--bd)'};
+const POOL={'Kinder (37)':P.map(p=>p[6]),'Demo/Übung':[2.01,2.08,1.97,2.38,2.33],'Easy (36)':[2.22,2.88,2.42,2.45,2.27,2.32,3.23,3.28,3.35,3.46,2.49,2.45,2.52,2.49,2.64,2.38,2.69,2.86,2.64,2.47,2.54,2.7,2.65,2.8,2.69,2.94,2.56,2.32,2.45,2.51,2.63,2.49,2.49,2.39,2.67,2.72],'Haupt-Pool (36)':[2.75,2.65,2.7,2.72,2.85,2.83,2.54,2.29,2.62,3.02,3.44,2.83,2.81,2.79,2.85,3.07,3.51,3.3,3.57,3.04,3.76,2.98,3.44,2.57,3.41,3.82,2.77,3.29,3.81,3.72,3.49,2.95,2.79,3.73,3.31,3.72]};
+const COL={'Kinder (37)':'var(--ok)','Demo/Übung':'var(--mute)','Easy (36)':'var(--hh)','Haupt-Pool (36)':'var(--bd)'};
 const lo=1.9,hi=3.9,x=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
 document.getElementById('strip').innerHTML=Object.keys(POOL).map(k=>`<span style="font-weight:600;font-size:14px">${k}</span><div class="row">${POOL[k].map(v=>`<s title="${v}" style="left:${x(v)};background:${COL[k]}"></s>`).join('')}</div>`).join('')+`<span></span><div class="axis">${[2,2.5,3,3.5].map(v=>`<span style="left:${x(v)}">${v.toFixed(1).replace('.',',')}</span>`).join('')}</div>`;
 document.getElementById('src').innerHTML=Object.keys(SRC).map(k=>{const [t,u,s,use]=SRC[k];return `<tr id="q-${k}"><td><b>${k}</b></td><td>${esc(t)}<br><a href="${esc(u)}">${esc(u)}</a></td><td>${esc(s)}</td><td>${esc(use)}</td></tr>`}).join('');

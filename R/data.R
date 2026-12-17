@@ -26,6 +26,26 @@ NULL
 #' @docType data
 NULL
 
+#' DMT kids drum matrix
+#'
+#' The item bank for children, used with \code{DMT(item_bank = "kids")}:
+#' 32 simple, idiomatic drum patterns (K06-K37) from the first lessons of
+#' drum methods and beginner lesson pages, with fewer onsets than the adult
+#' item banks and often only two of the three layers. Each row represents one
+#' onset (Instrument x BeatPositionSixteenth) belonging to a given Stimulus.
+#'
+#' \code{ComplexityHalves} holds the complexity quarter (\code{"Kids1"},
+#' easiest, to \code{"Kids4"}, hardest; 8 patterns each), which the
+#' stratified sampling uses as its four strata. \code{Stage} is the didactic
+#' stage (B: bass drum + snare; C: hi-hat + one drum; D: three layers,
+#' hi-hat in quarters; E: three layers, hi-hat in eighths), \code{PatternName}
+#' the pattern's name and \code{PatternSources} its sources. The practice
+#' patterns K01-K05 are not part of the item bank.
+#' Built by \code{data-raw/kids_stimuli.R}, which lists the sources.
+#' @name kids_drum_matrix
+#' @docType data
+NULL
+
 #' DMT demo/instruction drum matrix
 #'
 #' The drum patterns used for the practice trials before the main test,

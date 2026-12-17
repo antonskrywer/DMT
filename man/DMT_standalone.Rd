@@ -14,6 +14,7 @@ DMT_standalone(
   trial_timeout = 90,
   language = "en",
   with_id = TRUE,
+  item_bank = "adult",
   admin_password = "conifer",
   researcher_email = "anton.schreiber@uni-hamburg.de"
 )
@@ -39,7 +40,9 @@ fixed order.}
 number of trials per stratum. Must contain exactly the names
 \code{easy_easy}, \code{easy_hard}, \code{normal_easy} and
 \code{normal_hard} and sum to \code{num_trials}. By default, trials are
-distributed evenly, with any remainder going to the easy strata.}
+distributed evenly, with any remainder going to the easy strata. With
+\code{item_bank = "kids"}, the four names stand for the four complexity
+quarters of \code{\link{kids_drum_matrix}} (easiest to hardest).}
 
 \item{trial_timeout}{Time limit per attempt in seconds (practice and main
 trials).}
@@ -48,6 +51,12 @@ trials).}
 
 \item{with_id}{If \code{TRUE}, participants are asked for an ID at the
 start. Otherwise psychTestR assigns one automatically.}
+
+\item{item_bank}{Which item bank the main trials come from:
+\code{"adult"} (default; \code{\link{easy_stimuli_drum_matrix}} and
+\code{\link{drum_matrix}}) or \code{"kids"} (the 32 child-friendly
+patterns in \code{\link{kids_drum_matrix}}). The practice trials are the
+same for both.}
 
 \item{admin_password}{Password for the psychTestR admin panel (reachable
 by appending \code{?admin=1} to the test URL). Change the default before
