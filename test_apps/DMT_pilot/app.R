@@ -1,4 +1,7 @@
-# Pilot study with children: 6 main trials (mostly easy), German, with ID.
+# Pilot study with children: 6 main trials from the children's item bank
+# (kids_drum_matrix, needs DMT >= 0.3.0), German, with ID.
+# Strata are the four complexity quarters of the children's patterns
+# (easy_easy = easiest quarter ... normal_hard = hardest quarter).
 
 library(DMT)
 
@@ -14,5 +17,6 @@ DMT_standalone(
   with_feedback = TRUE,
   trial_timeout = 90,
   language = "de",
-  with_id = TRUE
+  with_id = TRUE,
+  item_bank = "kids"
 )
